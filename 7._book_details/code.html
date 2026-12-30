@@ -1,0 +1,160 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alderbrook University Library — Book Details</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#142D4E',
+        'on-primary': '#FFFFFF',
+        'secondary': '#2563A6',
+        'on-secondary': '#FFFFFF',
+        'accent': '#F3F7FC',
+        'on-accent': '#142D4E',
+        'surface': '#FFFFFF',
+        'on-surface': '#142D4E',
+        'surface-container': '#FFFFFF',
+        'surface-container-low': '#F3F7FC',
+        'on-surface-variant': '#64748B',
+        'outline': '#CBD5E1',
+        'outline-variant': '#E2E8F0',
+        'unread': '#F0F4FF',
+        'on-unread': '#142D4E',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#7F1D1D',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'brand-title': ['22px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['17px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <div class="w-full max-w-[390px] mx-auto flex-1 flex flex-col pb-24">
+    <!-- Contextual Header -->
+    <header class="bg-surface-container border-b border-outline-variant px-page-margin py-gutter-md sticky top-0 z-20 flex items-center justify-between gap-gutter-sm">
+      <a href="../home-dashboard/HomeDashboard.html" aria-label="Go back" class="w-11 h-11 rounded-full bg-surface-container-low flex items-center justify-center text-on-surface hover:bg-accent transition-colors duration-state-change shrink-0">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">arrow_back</span>
+      </a>
+      <h1 class="font-headline text-title-md text-primary" data-design-text-token="title-md">Book Details</h1>
+      <div class="w-11"></div>
+    </header>
+
+    <main class="px-page-margin pt-gutter-md flex flex-col gap-gutter-md">
+      <!-- Book Cover, Title, Author & Availability -->
+      <section class="bg-surface-container rounded-lg border border-outline-variant p-gutter-md shadow-sm flex flex-col items-center text-center gap-gutter-sm">
+        <img src="images/image_1.png" alt="Introduction to Algorithms book cover" class="w-28 h-40 rounded-md object-cover shadow-md border border-outline-variant">
+        <div class="flex flex-col items-center gap-1">
+          <span class="px-3 py-0.5 rounded-full bg-accent text-primary font-label text-label-sm" data-design-text-token="label-sm">Computer Science</span>
+          <h2 class="font-headline text-headline-md text-primary text-balance" data-design-text-token="headline-md">
+            Introduction to Algorithms
+          </h2>
+          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+            Thomas H. Cormen • 4th Edition
+          </p>
+        </div>
+
+        <!-- Availability Status -->
+        <div class="w-full rounded-md bg-success-container text-on-success-container px-gutter-md py-gutter-sm flex items-center justify-center gap-gutter-xs">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check_circle</span>
+          <span class="font-label text-label-md" data-design-text-token="label-md">Available • 3 copies (Shelf CS-402)</span>
+        </div>
+      </section>
+
+      <!-- Short Description & Key Info -->
+      <section class="bg-surface-container rounded-lg border border-outline-variant p-gutter-md shadow-sm flex flex-col gap-gutter-sm">
+        <h3 class="font-headline text-title-md text-primary" data-design-text-token="title-md">About This Book</h3>
+        <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+          Comprehensive textbook covering data structures, graph algorithms, dynamic programming, and complexity analysis.
+        </p>
+        <div class="flex items-center justify-between pt-gutter-sm border-t border-outline-variant">
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">ISBN-13</span>
+          <span class="font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">978-0262046305</span>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Sticky Bottom Borrow CTA Bar (No Bottom Nav) -->
+  <div class="fixed bottom-0 left-0 right-0 max-w-[390px] mx-auto bg-surface-container border-t border-outline-variant px-page-margin py-gutter-md z-30">
+    <a href="../borrow-book/BorrowBook.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full min-h-12 px-gutter-lg rounded-md bg-primary text-on-primary font-label text-label-lg flex items-center justify-center gap-gutter-sm hover:bg-secondary transition-colors duration-state-change shadow-sm">
+      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu_book</span>
+      <span data-design-text-token="label-lg">Borrow Book</span>
+    </a>
+  </div>
+
+
+
+</body><script src="../../app.js"></script></html>

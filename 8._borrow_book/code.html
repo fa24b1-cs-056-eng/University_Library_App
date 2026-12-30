@@ -1,0 +1,294 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alderbrook University Library — Borrow Book</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#142D4E',
+        'on-primary': '#FFFFFF',
+        'secondary': '#2563A6',
+        'on-secondary': '#FFFFFF',
+        'accent': '#F3F7FC',
+        'on-accent': '#142D4E',
+        'surface': '#FFFFFF',
+        'on-surface': '#142D4E',
+        'surface-container': '#FFFFFF',
+        'surface-container-low': '#F3F7FC',
+        'on-surface-variant': '#64748B',
+        'outline': '#CBD5E1',
+        'outline-variant': '#E2E8F0',
+        'unread': '#F0F4FF',
+        'on-unread': '#142D4E',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#7F1D1D',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'brand-title': ['22px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['17px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <div class="w-full max-w-[390px] mx-auto flex-1 flex flex-col pb-gutter-xl">
+    <!-- Focused Task Flow Header (No Bottom Nav) -->
+    <header class="bg-surface-container border-b border-outline-variant px-page-margin py-gutter-md sticky top-0 z-20 flex items-center justify-between gap-gutter-sm">
+      <a href="../book-details/BookDetails.html" aria-label="Back to Book Details" class="w-11 h-11 rounded-full bg-surface-container-low flex items-center justify-center text-on-surface hover:bg-accent transition-colors duration-state-change shrink-0">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">arrow_back</span>
+      </a>
+      <h1 class="font-headline text-title-md text-primary" data-design-text-token="title-md">Checkout</h1>
+      <div class="w-11"></div>
+    </header>
+
+    <main class="px-page-margin pt-gutter-md flex flex-col gap-gutter-md flex-1">
+      <!-- 2-Step Progress Stepper -->
+      <nav aria-label="Checkout progress" class="bg-surface-container rounded-lg border border-outline-variant px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-sm">
+        <div id="step-1-badge" class="flex items-center gap-gutter-xs">
+          <span id="step-1-circle" class="w-6 h-6 rounded-full bg-primary text-on-primary font-label text-label-sm flex items-center justify-center">1</span>
+          <span id="step-1-label" class="font-label text-label-md text-primary font-semibold" data-design-text-token="label-md">Checkout</span>
+        </div>
+        <div class="flex-1 h-0.5 bg-outline-variant rounded-full overflow-hidden">
+          <div id="stepper-line" class="h-full w-0 bg-primary transition-all duration-state-change"></div>
+        </div>
+        <div id="step-2-badge" class="flex items-center gap-gutter-xs">
+          <span id="step-2-circle" class="w-6 h-6 rounded-full bg-surface-container-low border border-outline text-on-surface font-label text-label-sm flex items-center justify-center">2</span>
+          <span id="step-2-label" class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Confirmation</span>
+        </div>
+      </nav>
+
+      <!-- Selected Book Summary -->
+      <section class="bg-surface-container rounded-lg border border-outline-variant p-gutter-md shadow-sm flex items-center gap-gutter-md">
+        <img src="images/image_1.png" alt="Introduction to Algorithms" class="w-16 h-24 rounded-sm object-cover shrink-0 border border-outline-variant">
+        <div class="flex flex-col gap-gutter-xs min-w-0">
+          <span class="font-label text-label-sm text-secondary" data-design-text-token="label-sm">Computer Science</span>
+          <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Introduction to Algorithms</h2>
+          <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Thomas H. Cormen • 4th Ed.</p>
+          <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">ISBN 978-0262046305</span>
+        </div>
+      </section>
+
+      <!-- STEP 1: Checkout Confirmation -->
+      <section id="panel-confirm" class="flex flex-col gap-gutter-md flex-1">
+        <div class="bg-surface-container rounded-lg border border-outline-variant p-gutter-md shadow-sm flex flex-col gap-gutter-sm">
+          <h3 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Borrowing Details</h3>
+          <dl class="flex flex-col gap-gutter-sm pt-gutter-xs border-t border-outline-variant">
+            <div class="flex items-center justify-between">
+              <dt class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Borrower</dt>
+              <dd class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Zoya Bibi (AU-2026-4819)</dd>
+            </div>
+            <div class="flex items-center justify-between">
+              <dt class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Borrow Date</dt>
+              <dd class="font-label text-label-md text-on-surface tabular-nums" data-design-text-token="label-md">Dec 26, 2026</dd>
+            </div>
+            <div class="flex items-center justify-between">
+              <dt class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Loan Duration</dt>
+              <dd class="font-label text-label-md text-on-surface" data-design-text-token="label-md">14 Days (Standard)</dd>
+            </div>
+            <div class="flex items-center justify-between pt-gutter-xs border-t border-outline-variant">
+              <dt class="font-label text-label-md text-primary" data-design-text-token="label-md">Due Date</dt>
+              <dd class="font-label text-label-lg text-secondary tabular-nums" data-design-text-token="label-lg">Jan 9, 2027</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="bg-accent rounded-lg border border-outline-variant p-gutter-md flex items-start gap-gutter-sm">
+          <span class="material-symbols-outlined text-secondary text-[20px] shrink-0 mt-0.5" aria-hidden="true">info</span>
+          <p class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">
+            Pick up your reserved copy at the Main Library Circulation Desk within 48 hours using your Student ID.
+          </p>
+        </div>
+
+        <div class="mt-auto pt-gutter-sm flex flex-col gap-gutter-sm">
+          <button id="confirm-borrow-btn" type="button" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full min-h-12 px-gutter-lg rounded-md bg-primary text-on-primary font-label text-label-lg flex items-center justify-center gap-gutter-sm hover:bg-secondary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check_circle</span>
+            <span data-design-text-token="label-lg">Confirm Borrow</span>
+          </button>
+          <div class="flex items-center justify-between">
+            <a href="../book-details/BookDetails.html" class="min-h-[44px] px-gutter-sm inline-flex items-center justify-center font-label text-label-md text-on-surface-variant hover:text-primary" data-design-text-token="label-md">
+              Cancel
+            </a>
+            <button id="demo-unavailable-btn" type="button" class="min-h-[44px] px-gutter-sm inline-flex items-center justify-center font-label text-label-sm text-error hover:underline">
+              Preview Unavailable State
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- STEP 2: Successful Borrowing Confirmation -->
+      <section id="panel-success" hidden class="bg-surface-container rounded-lg border border-outline-variant p-gutter-lg shadow-sm flex flex-col items-center text-center gap-gutter-md">
+        <div class="w-16 h-16 rounded-full bg-success-container text-on-success-container flex items-center justify-center">
+          <span class="material-symbols-outlined text-[36px]" aria-hidden="true">check_circle</span>
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <h3 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Book Borrowed Successfully</h3>
+          <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+            Your loan is confirmed. Please return this book on or before <strong class="text-on-surface">Jan 9, 2027</strong>.
+          </p>
+        </div>
+        <div class="w-full rounded-md bg-surface-container-low p-gutter-sm flex items-center justify-between">
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Loan Reference</span>
+          <span class="font-mono text-mono-sm text-primary" data-design-text-token="mono-sm">ALB-2026-8841</span>
+        </div>
+        <a href="../my-borrowed-books/MyBorrowedBooks.html" class="w-full min-h-[48px] px-gutter-lg rounded-md bg-primary text-on-primary font-label text-label-lg flex items-center justify-center gap-gutter-sm hover:bg-secondary transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">View My Books</span>
+        </a>
+        <a href="../home-dashboard/HomeDashboard.html" class="min-h-[44px] inline-flex items-center font-label text-label-md text-secondary">
+          Back to Home
+        </a>
+      </section>
+
+      <!-- SEPARATE ERROR / STATUS STATE: Unavailable Book -->
+      <section id="panel-unavailable" hidden class="bg-surface-container rounded-lg border border-error/40 p-gutter-lg shadow-sm flex flex-col items-center text-center gap-gutter-md">
+        <div class="w-16 h-16 rounded-full bg-error-container text-on-error-container flex items-center justify-center">
+          <span class="material-symbols-outlined text-[36px]" aria-hidden="true">error</span>
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <h3 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Book Currently Unavailable</h3>
+          <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+            All physical copies are currently checked out. The next copy is expected back on <strong class="text-on-surface">Jan 2, 2027</strong>.
+          </p>
+        </div>
+        <div class="w-full rounded-md bg-error-container text-on-error-container p-gutter-sm flex items-center gap-gutter-sm text-left">
+          <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">warning</span>
+          <span class="font-body text-body-sm" data-design-text-token="body-sm">Status: 0 copies available at Main Library.</span>
+        </div>
+        <button type="button" id="waitlist-btn" class="w-full min-h-[48px] px-gutter-lg rounded-md bg-primary text-on-primary font-label text-label-lg flex items-center justify-center gap-gutter-sm hover:bg-secondary transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications_active</span>
+          <span data-design-text-token="label-lg">Notify Me When Available</span>
+        </button>
+        <button type="button" id="back-to-checkout-btn" class="min-h-[44px] inline-flex items-center font-label text-label-md text-secondary hover:underline">
+          Back to Checkout
+        </button>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const panels = {
+        confirm: document.getElementById('panel-confirm'),
+        success: document.getElementById('panel-success'),
+        unavailable: document.getElementById('panel-unavailable')
+      };
+      const step1Circle = document.getElementById('step-1-circle');
+      const step1Label = document.getElementById('step-1-label');
+      const step2Circle = document.getElementById('step-2-circle');
+      const step2Label = document.getElementById('step-2-label');
+      const stepperLine = document.getElementById('stepper-line');
+
+      function setState(name) {
+        Object.keys(panels).forEach(function (k) {
+          panels[k].hidden = k !== name;
+        });
+
+        if (name === 'success') {
+          step1Circle.className = 'w-6 h-6 rounded-full bg-success text-on-primary font-label text-label-sm flex items-center justify-center';
+          step1Circle.textContent = '✓';
+          step1Label.className = 'font-label text-label-md text-on-surface';
+          stepperLine.className = 'h-full w-full bg-primary transition-all duration-state-change';
+          step2Circle.className = 'w-6 h-6 rounded-full bg-primary text-on-primary font-label text-label-sm flex items-center justify-center';
+          step2Label.className = 'font-label text-label-md text-primary font-semibold';
+        } else {
+          step1Circle.className = 'w-6 h-6 rounded-full bg-primary text-on-primary font-label text-label-sm flex items-center justify-center';
+          step1Circle.textContent = '1';
+          step1Label.className = 'font-label text-label-md text-primary font-semibold';
+          stepperLine.className = 'h-full w-0 bg-primary transition-all duration-state-change';
+          step2Circle.className = 'w-6 h-6 rounded-full bg-surface-container-low border border-outline text-on-surface-variant font-label text-label-sm flex items-center justify-center';
+          step2Label.className = 'font-label text-label-md text-on-surface-variant';
+        }
+      }
+
+      document.getElementById('confirm-borrow-btn').addEventListener('click', function () {
+        setState('success');
+      });
+
+      document.getElementById('demo-unavailable-btn').addEventListener('click', function () {
+        setState('unavailable');
+      });
+
+      document.getElementById('back-to-checkout-btn').addEventListener('click', function () {
+        setState('confirm');
+      });
+
+      const waitlistBtn = document.getElementById('waitlist-btn');
+      waitlistBtn.addEventListener('click', function () {
+        waitlistBtn.innerHTML = '<span class="material-symbols-outlined text-[20px]" aria-hidden="true">check</span><span data-design-text-token="label-lg">Added to Waitlist</span>';
+        waitlistBtn.disabled = true;
+      });
+    })();
+  </script>
+
+
+</body><script src="../../app.js"></script></html>

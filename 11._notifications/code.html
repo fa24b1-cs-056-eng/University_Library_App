@@ -1,0 +1,292 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alderbrook University Library — Notifications</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#142D4E',
+        'on-primary': '#FFFFFF',
+        'secondary': '#2563A6',
+        'on-secondary': '#FFFFFF',
+        'accent': '#F3F7FC',
+        'on-accent': '#142D4E',
+        'surface': '#FFFFFF',
+        'on-surface': '#142D4E',
+        'surface-container': '#FFFFFF',
+        'surface-container-low': '#F3F7FC',
+        'on-surface-variant': '#64748B',
+        'outline': '#CBD5E1',
+        'outline-variant': '#E2E8F0',
+        'unread': '#F0F4FF',
+        'on-unread': '#142D4E',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#7F1D1D',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'brand-title': ['22px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['17px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <div class="w-full max-w-[390px] mx-auto flex-1 flex flex-col pb-24">
+    <!-- Header -->
+    <header class="bg-surface-container border-b border-outline-variant px-page-margin pt-gutter-md pb-gutter-sm sticky top-0 z-20 flex flex-col gap-gutter-sm">
+      <div class="flex items-center justify-between">
+        <div>
+          <h1 class="font-headline text-headline-md text-primary" data-design-text-token="headline-md">Notifications</h1>
+          <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Loan alerts &amp; library updates</p>
+        </div>
+        <button id="mark-read-btn" type="button" class="min-h-11 px-2 font-label text-label-md text-secondary hover:text-primary">
+          Mark all read
+        </button>
+      </div>
+
+      <!-- Filter Chips -->
+      <div class="flex items-center gap-gutter-xs" role="group" aria-label="Filter notifications">
+        <button type="button" data-filter="all" class="notif-filter min-h-9 px-3 rounded-full bg-primary text-on-primary font-label text-label-sm">All</button>
+        <button type="button" data-filter="alert" class="notif-filter min-h-9 px-3 rounded-full bg-surface-container-low text-on-surface border border-outline-variant font-label text-label-sm">Due &amp; Overdue</button>
+        <button type="button" data-filter="loan" class="notif-filter min-h-9 px-3 rounded-full bg-surface-container-low text-on-surface border border-outline-variant font-label text-label-sm">Loans</button>
+      </div>
+    </header>
+
+    <main id="notif-list" class="px-page-margin pt-gutter-md flex flex-col gap-gutter-sm">
+      <!-- 1. Overdue Notification (Unread) -->
+      <article data-category="alert" data-unread="true" class="notif-item cursor-pointer bg-unread rounded-lg border border-secondary/30 p-gutter-sm shadow-sm flex items-start gap-gutter-sm transition-colors duration-state-change">
+        <div class="w-10 h-10 rounded-full bg-error-container text-on-error-container flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">error</span>
+        </div>
+        <div class="flex-1 min-w-0 flex flex-col gap-1">
+          <div class="flex items-center justify-between gap-gutter-xs">
+            <span class="font-label text-label-sm text-on-error-container font-semibold" data-design-text-token="label-sm">Overdue Notice • 2h ago</span>
+            <span class="unread-dot w-2.5 h-2.5 rounded-full bg-primary shrink-0" aria-label="Unread"></span>
+          </div>
+          <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Book Overdue by 2 Days</h2>
+          <p class="font-body text-body-sm text-on-unread" data-design-text-token="body-sm">
+            &#34;Data-Intensive Applications&#34; was due Dec 24. Please return at Main Desk.
+          </p>
+        </div>
+      </article>
+
+      <!-- 2. Due-Date Reminder (Unread) -->
+      <article data-category="alert" data-unread="true" class="notif-item cursor-pointer bg-unread rounded-lg border border-secondary/30 p-gutter-sm shadow-sm flex items-start gap-gutter-sm transition-colors duration-state-change">
+        <div class="w-10 h-10 rounded-full bg-warning-container text-on-warning-container flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">schedule</span>
+        </div>
+        <div class="flex-1 min-w-0 flex flex-col gap-1">
+          <div class="flex items-center justify-between gap-gutter-xs">
+            <span class="font-label text-label-sm text-on-warning-container font-semibold" data-design-text-token="label-sm">Due Reminder • Yesterday</span>
+            <span class="unread-dot w-2.5 h-2.5 rounded-full bg-primary shrink-0" aria-label="Unread"></span>
+          </div>
+          <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Due in 2 Days</h2>
+          <p class="font-body text-body-sm text-on-unread" data-design-text-token="body-sm">
+            &#34;Artificial Intelligence&#34; is due Dec 28. Renew anytime in My Books.
+          </p>
+        </div>
+      </article>
+
+      <!-- 3. Borrowing Confirmation (Unread) -->
+      <article data-category="loan" data-unread="true" class="notif-item cursor-pointer bg-unread rounded-lg border border-secondary/30 p-gutter-sm shadow-sm flex items-start gap-gutter-sm transition-colors duration-state-change">
+        <div class="w-10 h-10 rounded-full bg-success-container text-on-success-container flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check_circle</span>
+        </div>
+        <div class="flex-1 min-w-0 flex flex-col gap-1">
+          <div class="flex items-center justify-between gap-gutter-xs">
+            <span class="font-label text-label-sm text-on-success-container font-semibold" data-design-text-token="label-sm">Loan Confirmed • Dec 21</span>
+            <span class="unread-dot w-2.5 h-2.5 rounded-full bg-primary shrink-0" aria-label="Unread"></span>
+          </div>
+          <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Book Borrowed</h2>
+          <p class="font-body text-body-sm text-on-unread" data-design-text-token="body-sm">
+            &#34;Linear Algebra Done Right&#34; checked out. Due date: Jan 4, 2027.
+          </p>
+        </div>
+      </article>
+
+      <!-- 4. Library Announcement (Read) -->
+      <article data-category="all" data-unread="false" class="notif-item bg-surface-container rounded-lg border border-outline-variant p-gutter-sm shadow-sm flex items-start gap-gutter-sm">
+        <div class="w-10 h-10 rounded-full bg-accent text-primary flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">campaign</span>
+        </div>
+        <div class="flex-1 min-w-0 flex flex-col gap-1">
+          <span class="font-label text-label-sm text-primary font-semibold" data-design-text-token="label-sm">Announcement • Dec 10</span>
+          <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Extended Winter Study Hours</h2>
+          <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+            Main Library Floors 1–4 are open until 2:00 AM daily through Jan 15.
+          </p>
+        </div>
+      </article>
+    </main>
+  </div>
+
+  <!-- Shared 5-Item Bottom Navigation Bar (Active: Notifications) -->
+  <nav aria-label="Primary navigation" class="fixed bottom-0 left-0 right-0 max-w-[390px] mx-auto bg-surface-container border-t border-outline-variant px-gutter-xs pt-gutter-sm pb-gutter-md z-30">
+    <ul class="grid grid-cols-5 items-center">
+      <li>
+        <a href="../home-dashboard/HomeDashboard.html" class="flex flex-col items-center justify-center gap-gutter-xs min-h-[48px] text-on-surface-variant hover:text-primary">
+          <span class="px-3 py-0.5 rounded-full flex items-center justify-center">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">home</span>
+          </span>
+          <span class="font-label text-label-sm whitespace-nowrap" data-design-text-token="label-sm">Home</span>
+        </a>
+      </li>
+      <li>
+        <a href="../search-books/SearchBooks.html" class="flex flex-col items-center justify-center gap-gutter-xs min-h-[48px] text-on-surface-variant hover:text-primary">
+          <span class="px-3 py-0.5 rounded-full flex items-center justify-center">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">search</span>
+          </span>
+          <span class="font-label text-label-sm whitespace-nowrap" data-design-text-token="label-sm">Search</span>
+        </a>
+      </li>
+      <li>
+        <a href="../my-borrowed-books/MyBorrowedBooks.html" class="flex flex-col items-center justify-center gap-gutter-xs min-h-[48px] text-on-surface-variant hover:text-primary">
+          <span class="px-3 py-0.5 rounded-full flex items-center justify-center">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">menu_book</span>
+          </span>
+          <span class="font-label text-label-sm whitespace-nowrap" data-design-text-token="label-sm">My Books</span>
+        </a>
+      </li>
+      <li>
+        <a href="../notifications/Notifications.html" aria-current="page" class="relative flex flex-col items-center justify-center gap-gutter-xs min-h-[48px] text-primary">
+          <span class="relative px-3 py-0.5 rounded-full bg-accent flex items-center justify-center">
+            <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">notifications</span>
+            <span id="nav-badge" class="absolute -top-0.5 right-1.5 min-w-4 h-4 px-1 rounded-full bg-error text-on-error font-label text-label-sm flex items-center justify-center tabular-nums">3</span>
+          </span>
+          <span class="font-label text-label-sm font-semibold whitespace-nowrap" data-design-text-token="label-sm">Notifications</span>
+        </a>
+      </li>
+      <li>
+        <a href="../user-profile/UserProfile.html" class="flex flex-col items-center justify-center gap-gutter-xs min-h-[48px] text-on-surface-variant hover:text-primary">
+          <span class="px-3 py-0.5 rounded-full flex items-center justify-center">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">person</span>
+          </span>
+          <span class="font-label text-label-sm whitespace-nowrap" data-design-text-token="label-sm">Profile</span>
+        </a>
+      </li>
+    </ul>
+  </nav>
+
+  <script>
+    (function () {
+      const filters = document.querySelectorAll('.notif-filter');
+      const items = document.querySelectorAll('.notif-item');
+      const badge = document.getElementById('nav-badge');
+
+      function updateBadge() {
+        const unreadCount = document.querySelectorAll('.notif-item[data-unread="true"]').length;
+        if (badge) {
+          badge.textContent = unreadCount;
+          badge.hidden = unreadCount === 0;
+        }
+      }
+
+      function markItemRead(item) {
+        if (item.dataset.unread !== 'true') return;
+        item.dataset.unread = 'false';
+        item.classList.remove('bg-unread', 'border-secondary/30');
+        item.classList.add('bg-surface-container', 'border-outline-variant');
+        const dot = item.querySelector('.unread-dot');
+        if (dot) dot.hidden = true;
+        updateBadge();
+      }
+
+      items.forEach(function (item) {
+        item.addEventListener('click', function () {
+          markItemRead(item);
+        });
+      });
+
+      filters.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const f = btn.dataset.filter;
+          filters.forEach(function (b) {
+            b.className = 'notif-filter min-h-9 px-3 rounded-full bg-surface-container-low text-on-surface border border-outline-variant font-label text-label-sm';
+          });
+          btn.className = 'notif-filter min-h-9 px-3 rounded-full bg-primary text-on-primary font-label text-label-sm';
+
+          items.forEach(function (item) {
+            item.hidden = f !== 'all' && item.dataset.category !== f;
+          });
+        });
+      });
+
+      document.getElementById('mark-read-btn').addEventListener('click', function () {
+        items.forEach(markItemRead);
+      });
+    })();
+  </script>
+
+
+</body><script src="../../app.js"></script></html>

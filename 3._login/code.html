@@ -1,0 +1,222 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alderbrook University Library — Sign In</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#142D4E',
+        'on-primary': '#FFFFFF',
+        'secondary': '#2563A6',
+        'on-secondary': '#FFFFFF',
+        'accent': '#F3F7FC',
+        'on-accent': '#142D4E',
+        'surface': '#FFFFFF',
+        'on-surface': '#142D4E',
+        'surface-container': '#FFFFFF',
+        'surface-container-low': '#F3F7FC',
+        'on-surface-variant': '#64748B',
+        'outline': '#CBD5E1',
+        'outline-variant': '#E2E8F0',
+        'unread': '#F0F4FF',
+        'on-unread': '#142D4E',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#7F1D1D',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'brand-title': ['22px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['17px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <div class="w-full max-w-[390px] mx-auto flex-1 flex flex-col justify-between px-page-margin py-gutter-lg">
+    <!-- Top Brand Header -->
+    <header class="flex flex-col items-center text-center gap-gutter-sm pt-gutter-lg pb-gutter-md">
+      <div class="w-20 h-20 rounded-xl bg-surface-container border border-outline-variant flex items-center justify-center shadow-sm">
+        <svg class="w-12 h-12 text-primary" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Alderbrook University Library Crest">
+          <path d="M12 14C12 11.7909 13.7909 10 16 10H48C50.2091 10 52 11.7909 52 14V35C52 46.5 32 54 32 54C32 54 12 46.5 12 35V14Z" stroke="#142D4E" stroke-width="3" fill="#EAF3FC"></path>
+          <path d="M20 22C24 20 28.5 20.5 32 23C35.5 20.5 40 20 44 22V37C40 35.5 35.5 36 32 38.5C28.5 36 24 35.5 20 37V22Z" fill="#142D4E"></path>
+          <path d="M32 23V38.5" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"></path>
+          <circle cx="32" cy="15.5" r="2.2" fill="#2563A6"></circle>
+        </svg>
+      </div>
+      <div class="flex flex-col gap-gutter-xs">
+        <h1 class="font-headline text-headline-lg text-primary" data-design-text-token="headline-lg">Welcome back</h1>
+        <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+          Sign in with your Alderbrook University credentials
+        </p>
+      </div>
+    </header>
+
+    <!-- Login Form Card -->
+    <main class="bg-surface-container rounded-lg border border-outline-variant p-gutter-lg shadow-sm flex flex-col gap-gutter-md my-auto">
+      <form id="login-form" class="flex flex-col gap-gutter-md" novalidate>
+        <!-- Validation Alert -->
+        <div id="login-error" hidden role="alert" class="rounded-md bg-error-container text-on-error-container p-gutter-sm flex items-start gap-gutter-sm">
+          <span class="material-symbols-outlined text-[18px] shrink-0 mt-0.5" aria-hidden="true">error</span>
+          <span id="login-error-text" class="font-body text-body-sm" data-design-text-token="body-sm">Please enter a valid @alderbrook.edu email and password.</span>
+        </div>
+
+        <!-- University Email -->
+        <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">University Email</span>
+          <div class="relative flex items-center">
+            <span class="material-symbols-outlined absolute left-gutter-md text-on-surface-variant text-[20px] pointer-events-none" aria-hidden="true">mail</span>
+            <input id="email-input" type="email" value="zoya@alderbrook.edu" placeholder="name@alderbrook.edu" inputmode="email" autocomplete="email" required class="w-full min-h-[48px] pl-11 pr-gutter-md rounded-md bg-surface-container border border-outline text-on-surface placeholder:text-on-surface-variant font-body text-body-md focus:border-secondary focus:ring-2 focus:ring-secondary/20 focus:outline-none">
+          </div>
+        </label>
+
+        <!-- Password Field with Show/Hide -->
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="password-input" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Password</label>
+          <div class="relative flex items-center">
+            <span class="material-symbols-outlined absolute left-gutter-md text-on-surface-variant text-[20px] pointer-events-none" aria-hidden="true">lock</span>
+            <input id="password-input" type="password" value="alderbrook2026" placeholder="Enter your password" autocomplete="current-password" required class="w-full min-h-[48px] pl-11 pr-12 rounded-md bg-surface-container border border-outline text-on-surface placeholder:text-on-surface-variant font-body text-body-md focus:border-secondary focus:ring-2 focus:ring-secondary/20 focus:outline-none">
+            <button id="toggle-password" type="button" aria-label="Show password" class="absolute right-1 w-10 h-10 flex items-center justify-center rounded-md text-on-surface-variant hover:text-primary hover:bg-surface-container-low transition-colors duration-state-change">
+              <span id="toggle-password-icon" class="material-symbols-outlined text-[20px]" aria-hidden="true">visibility</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Remember Me & Forgot Password -->
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <label class="inline-flex items-center gap-gutter-sm min-h-[44px] cursor-pointer">
+            <input type="checkbox" checked class="w-4 h-4 rounded-sm border-outline text-primary focus:ring-secondary">
+            <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">Remember </span>
+          </label>
+          <a href="#" class="min-h-[44px] inline-flex items-center font-label text-label-md text-secondary hover:text-primary" data-design-text-token="label-md">
+            Forgot password?
+          </a>
+        </div>
+
+        <!-- Login Button -->
+        <a id="login-submit-link" href="../home-dashboard/HomeDashboard.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full min-h-12 px-gutter-lg rounded-md bg-primary text-on-primary font-label text-label-lg flex items-center justify-center gap-gutter-sm hover:bg-secondary transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Sign In</span>
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">login</span>
+        </a>
+
+        <!-- Secondary Google Sign-In Button -->
+        <a id="sso-login-link" href="../home-dashboard/HomeDashboard.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full min-h-12 px-gutter-lg rounded-md bg-surface-container border border-outline text-primary font-label text-label-lg flex items-center justify-center gap-gutter-sm hover:bg-surface-container-low transition-colors duration-state-change">
+          <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"></path>
+            <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"></path>
+            <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"></path>
+            <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"></path>
+          </svg>
+          <span data-design-text-token="label-lg">Continue with Google</span>
+        </a>
+      </form>
+    </main>
+
+    <!-- Institutional Footer -->
+    <footer class="flex flex-col items-center pt-gutter-lg pb-gutter-sm text-center">
+      <p class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">
+        Protected by Alderbrook University SSO
+      </p>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const loginLink = document.getElementById('login-submit-link');
+      const emailInput = document.getElementById('email-input');
+      const passwordInput = document.getElementById('password-input');
+      const toggleBtn = document.getElementById('toggle-password');
+      const toggleIcon = document.getElementById('toggle-password-icon');
+      const errorBox = document.getElementById('login-error');
+
+      toggleBtn.addEventListener('click', function () {
+        const isPassword = passwordInput.type === 'password';
+        passwordInput.type = isPassword ? 'text' : 'password';
+        toggleIcon.textContent = isPassword ? 'visibility_off' : 'visibility';
+        toggleBtn.setAttribute('aria-label', isPassword ? 'Hide password' : 'Show password');
+      });
+
+      loginLink.addEventListener('click', function (e) {
+        const email = emailInput.value.trim();
+        const pass = passwordInput.value.trim();
+        if (!email.includes('@') || pass.length < 4) {
+          e.preventDefault();
+          errorBox.hidden = false;
+          return;
+        }
+        errorBox.hidden = true;
+      });
+    })();
+  </script>
+
+
+</body><script src="../../app.js"></script></html>

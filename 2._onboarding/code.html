@@ -1,0 +1,214 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alderbrook University Library — Welcome</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#142D4E',
+        'on-primary': '#FFFFFF',
+        'secondary': '#2563A6',
+        'on-secondary': '#FFFFFF',
+        'accent': '#F3F7FC',
+        'on-accent': '#142D4E',
+        'surface': '#FFFFFF',
+        'on-surface': '#142D4E',
+        'surface-container': '#FFFFFF',
+        'surface-container-low': '#F3F7FC',
+        'on-surface-variant': '#64748B',
+        'outline': '#CBD5E1',
+        'outline-variant': '#E2E8F0',
+        'unread': '#F0F4FF',
+        'on-unread': '#142D4E',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#7F1D1D',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'brand-title': ['22px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['17px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <div class="w-full max-w-[390px] mx-auto flex-1 flex flex-col justify-between px-page-margin py-gutter-lg">
+    <!-- Top Bar with Skip -->
+    <div class="flex items-center justify-end">
+      <a href="../login/LoginScreen.html" class="min-h-[44px] px-gutter-sm inline-flex items-center justify-center font-label text-label-md text-on-surface-variant hover:text-primary rounded-md transition-colors duration-state-change" data-design-text-token="label-md">
+        Skip
+      </a>
+    </div>
+
+    <!-- Prominent University Branding Header -->
+    <header class="flex flex-col items-center text-center gap-gutter-sm pt-gutter-xs">
+      <div class="w-16 h-16 rounded-xl bg-surface-container border border-outline-variant flex items-center justify-center shadow-sm">
+        <svg class="w-11 h-11 text-primary" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Alderbrook University Library Crest">
+          <path d="M12 14C12 11.7909 13.7909 10 16 10H48C50.2091 10 52 11.7909 52 14V35C52 46.5 32 54 32 54C32 54 12 46.5 12 35V14Z" stroke="#142D4E" stroke-width="3" fill="#EAF3FC"></path>
+          <path d="M20 22C24 20 28.5 20.5 32 23C35.5 20.5 40 20 44 22V37C40 35.5 35.5 36 32 38.5C28.5 36 24 35.5 20 37V22Z" fill="#142D4E"></path>
+          <path d="M32 23V38.5" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"></path>
+          <circle cx="32" cy="15.5" r="2.2" fill="#2563A6"></circle>
+        </svg>
+      </div>
+      <div class="flex flex-col items-center gap-1.5">
+        <span class="font-headline text-3xl leading-tight tracking-tight font-bold text-primary">
+          Alderbrook Library
+        </span>
+        <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">
+          Alderbrook University Academic Portal
+        </span>
+      </div>
+    </header>
+
+    <!-- Main Onboarding Content -->
+    <main class="flex flex-col gap-gutter-lg my-auto py-gutter-md">
+      <!-- Balanced Illustration -->
+      <div class="w-full rounded-xl overflow-hidden bg-surface-container-low border border-outline-variant shadow-md">
+        <img src="images/image_1.png" alt="Alderbrook University Library reading room" class="w-full h-52 object-cover">
+      </div>
+
+      <!-- Slide 1: Book Discovery -->
+      <section id="slide-1" class="flex flex-col items-center text-center gap-gutter-sm px-gutter-sm">
+        <h1 class="font-headline text-headline-lg text-primary text-balance" data-design-text-token="headline-lg">
+          Discover Books Effortlessly
+        </h1>
+        <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+          Search across 450,000+ academic titles by keyword, author, or department and check real-time shelf availability.
+        </p>
+      </section>
+
+      <!-- Slide 2: Borrowing Management -->
+      <section id="slide-2" class="flex flex-col items-center text-center gap-gutter-sm px-gutter-sm" hidden>
+        <h1 class="font-headline text-headline-lg text-primary text-balance" data-design-text-token="headline-lg">
+          Manage Your Loans Easily
+        </h1>
+        <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+          Borrow books directly from your phone, track upcoming due dates, and renew active loans in one tap.
+        </p>
+      </section>
+    </main>
+
+    <!-- Bottom Step Indicator & Single Primary Action -->
+    <footer class="flex flex-col gap-gutter-md pb-gutter-sm">
+      <div class="flex items-center justify-center gap-gutter-sm" role="tablist" aria-label="Onboarding steps">
+        <button id="dot-1" type="button" aria-label="Step 1" class="w-7 h-2 rounded-full bg-primary transition-all duration-state-change"></button>
+        <button id="dot-2" type="button" aria-label="Step 2" class="w-2 h-2 rounded-full bg-outline transition-all duration-state-change"></button>
+      </div>
+
+      <button id="btn-next" type="button" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full min-h-12 px-gutter-lg rounded-md bg-primary text-on-primary font-label text-label-lg flex items-center justify-center gap-gutter-xs hover:bg-secondary transition-colors duration-state-change">
+        <span data-design-text-token="label-lg">Next</span>
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_forward</span>
+      </button>
+
+      <a id="btn-get-started" href="../login/LoginScreen.html" hidden data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full min-h-12 px-gutter-lg rounded-md bg-primary text-on-primary font-label text-label-lg flex items-center justify-center gap-gutter-xs hover:bg-secondary transition-colors duration-state-change">
+        <span data-design-text-token="label-lg">Get Started</span>
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">login</span>
+      </a>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const slide1 = document.getElementById('slide-1');
+      const slide2 = document.getElementById('slide-2');
+      const dot1 = document.getElementById('dot-1');
+      const dot2 = document.getElementById('dot-2');
+      const btnNext = document.getElementById('btn-next');
+      const btnStart = document.getElementById('btn-get-started');
+
+      function showStep(step) {
+        if (step === 1) {
+          slide1.hidden = false;
+          slide2.hidden = true;
+          dot1.className = 'w-7 h-2 rounded-full bg-primary transition-all duration-state-change';
+          dot2.className = 'w-2 h-2 rounded-full bg-outline transition-all duration-state-change';
+          btnNext.hidden = false;
+          btnStart.hidden = true;
+        } else {
+          slide1.hidden = true;
+          slide2.hidden = false;
+          dot1.className = 'w-2 h-2 rounded-full bg-outline transition-all duration-state-change';
+          dot2.className = 'w-7 h-2 rounded-full bg-primary transition-all duration-state-change';
+          btnNext.hidden = true;
+          btnStart.hidden = false;
+        }
+      }
+
+      btnNext.addEventListener('click', function () { showStep(2); });
+      dot1.addEventListener('click', function () { showStep(1); });
+      dot2.addEventListener('click', function () { showStep(2); });
+    })();
+  </script>
+
+
+</body><script src="../../app.js"></script></html>

@@ -1,0 +1,390 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alderbrook University Library — Profile &amp; Settings</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#142D4E',
+        'on-primary': '#FFFFFF',
+        'secondary': '#2563A6',
+        'on-secondary': '#FFFFFF',
+        'accent': '#F3F7FC',
+        'on-accent': '#142D4E',
+        'surface': '#FFFFFF',
+        'on-surface': '#142D4E',
+        'surface-container': '#FFFFFF',
+        'surface-container-low': '#F3F7FC',
+        'on-surface-variant': '#64748B',
+        'outline': '#CBD5E1',
+        'outline-variant': '#E2E8F0',
+        'unread': '#F0F4FF',
+        'on-unread': '#142D4E',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#7F1D1D',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'brand-title': ['22px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['17px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <div class="w-full max-w-[390px] mx-auto flex-1 flex flex-col pb-24">
+    <!-- Header -->
+    <header class="bg-surface-container border-b border-outline-variant px-page-margin py-gutter-md sticky top-0 z-20">
+      <h1 class="font-headline text-headline-md text-primary" data-design-text-token="headline-md">Profile &amp; Settings</h1>
+    </header>
+
+    <main class="px-page-margin pt-gutter-md flex flex-col gap-gutter-md">
+      <!-- Student Profile Identity Card -->
+      <section class="bg-surface-container rounded-lg border border-outline-variant p-gutter-md shadow-sm flex items-center gap-gutter-md">
+        <div class="relative shrink-0">
+          <div class="w-16 h-16 rounded-full bg-primary flex items-center justify-center overflow-hidden border border-outline-variant shadow-sm">
+            <span id="avatar-letter" class="font-headline text-headline-lg text-on-primary font-bold">Z</span>
+            <img id="avatar-img" src alt="Zoya Bibi" hidden class="w-full h-full object-cover">
+          </div>
+          <button id="open-avatar-modal" type="button" aria-label="Edit profile picture" class="absolute -bottom-0.5 -right-0.5 w-7 h-7 rounded-full bg-outline-variant border-2 border-surface-container text-primary flex items-center justify-center shadow-sm hover:bg-outline transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[15px]" aria-hidden="true">edit</span>
+          </button>
+        </div>
+        <div class="flex flex-col gap-1 min-w-0">
+          <h2 class="font-headline text-headline-md text-primary" data-design-text-token="headline-md">Zoya Bibi</h2>
+          <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">zoya@alderbrook.edu</p>
+          <span class="self-start px-2.5 py-0.5 rounded-full bg-accent text-primary font-label text-label-sm" data-design-text-token="label-sm">B.S. Computer Science • Senior</span>
+        </div>
+      </section>
+
+      <!-- Library Account Details -->
+      <section class="bg-surface-container rounded-lg border border-outline-variant p-gutter-md shadow-sm flex flex-col gap-gutter-sm">
+        <h3 class="font-headline text-title-md text-primary" data-design-text-token="title-md">Library Account</h3>
+        <dl class="flex flex-col gap-gutter-xs pt-gutter-xs border-t border-outline-variant">
+          <div class="flex items-center justify-between py-1">
+            <dt class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Library Card ID</dt>
+            <dd class="font-mono text-mono-sm text-on-surface" data-design-text-token="mono-sm">AU-2026-4819</dd>
+          </div>
+          <div class="flex items-center justify-between py-1">
+            <dt class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Active Loans</dt>
+            <dd class="font-label text-label-md text-on-surface tabular-nums" data-design-text-token="label-md">3 / 8 books</dd>
+          </div>
+          <div class="flex items-center justify-between py-1">
+            <dt class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Account Status</dt>
+            <dd class="px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">Active</dd>
+          </div>
+        </dl>
+      </section>
+
+      <!-- Structured Preferences -->
+      <section class="bg-surface-container rounded-lg border border-outline-variant p-gutter-md shadow-sm flex flex-col gap-gutter-xs">
+        <h3 class="font-headline text-title-md text-primary" data-design-text-token="title-md">Preferences</h3>
+        <div class="flex flex-col divide-y divide-outline-variant">
+          <label class="flex items-center justify-between py-gutter-sm min-h-11 cursor-pointer">
+            <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Dark Mode</span>
+            <input type="checkbox" class="w-5 h-5 rounded-sm border-outline text-primary focus:ring-secondary">
+          </label>
+          <label class="flex items-center justify-between py-gutter-sm min-h-11 cursor-pointer">
+            <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Push Notifications</span>
+            <input type="checkbox" checked class="w-5 h-5 rounded-sm border-outline text-primary focus:ring-secondary">
+          </label>
+        </div>
+      </section>
+
+      <!-- Account & Security -->
+      <section class="bg-surface-container rounded-lg border border-outline-variant shadow-sm divide-y divide-outline-variant overflow-hidden">
+        <a href="#" class="flex items-center justify-between px-gutter-md py-gutter-sm min-h-12 hover:bg-surface-container-low transition-colors duration-state-change">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-primary text-[22px]" aria-hidden="true">manage_accounts</span>
+            <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Account Settings</span>
+          </div>
+          <span class="material-symbols-outlined text-on-surface-variant text-[20px]" aria-hidden="true">chevron_right</span>
+        </a>
+        <a href="#" class="flex items-center justify-between px-gutter-md py-gutter-sm min-h-12 hover:bg-surface-container-low transition-colors duration-state-change">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-primary text-[22px]" aria-hidden="true">shield_lock</span>
+            <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Security &amp; Password</span>
+          </div>
+          <span class="material-symbols-outlined text-on-surface-variant text-[20px]" aria-hidden="true">chevron_right</span>
+        </a>
+        <a href="../borrowing-history/BorrowingHistory.html" class="flex items-center justify-between px-gutter-md py-gutter-sm min-h-12 hover:bg-surface-container-low transition-colors duration-state-change">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-primary text-[22px]" aria-hidden="true">history</span>
+            <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Borrowing History</span>
+          </div>
+          <span class="material-symbols-outlined text-on-surface-variant text-[20px]" aria-hidden="true">chevron_right</span>
+        </a>
+      </section>
+
+      <!-- Sign Out Bar -->
+      <button id="sign-out-btn" type="button" class="w-full min-h-12 px-gutter-lg rounded-md bg-primary text-on-primary font-label text-label-lg flex items-center justify-center gap-gutter-sm hover:bg-secondary transition-colors duration-state-change shadow-sm">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">logout</span>
+        <span data-design-text-token="label-lg">Sign Out</span>
+      </button>
+    </main>
+  </div>
+
+  <!-- Shared 5-Item Bottom Navigation Bar (Active: Profile) -->
+  <nav aria-label="Primary navigation" class="fixed bottom-0 left-0 right-0 max-w-[390px] mx-auto bg-surface-container border-t border-outline-variant px-gutter-xs pt-gutter-sm pb-gutter-md z-30">
+    <ul class="grid grid-cols-5 items-center">
+      <li>
+        <a href="../home-dashboard/HomeDashboard.html" class="flex flex-col items-center justify-center gap-gutter-xs min-h-[48px] text-on-surface-variant hover:text-primary">
+          <span class="px-3 py-0.5 rounded-full flex items-center justify-center">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">home</span>
+          </span>
+          <span class="font-label text-label-sm whitespace-nowrap" data-design-text-token="label-sm">Home</span>
+        </a>
+      </li>
+      <li>
+        <a href="../search-books/SearchBooks.html" class="flex flex-col items-center justify-center gap-gutter-xs min-h-[48px] text-on-surface-variant hover:text-primary">
+          <span class="px-3 py-0.5 rounded-full flex items-center justify-center">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">search</span>
+          </span>
+          <span class="font-label text-label-sm whitespace-nowrap" data-design-text-token="label-sm">Search</span>
+        </a>
+      </li>
+      <li>
+        <a href="../my-borrowed-books/MyBorrowedBooks.html" class="flex flex-col items-center justify-center gap-gutter-xs min-h-[48px] text-on-surface-variant hover:text-primary">
+          <span class="px-3 py-0.5 rounded-full flex items-center justify-center">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">menu_book</span>
+          </span>
+          <span class="font-label text-label-sm whitespace-nowrap" data-design-text-token="label-sm">My Books</span>
+        </a>
+      </li>
+      <li>
+        <a href="../notifications/Notifications.html" class="relative flex flex-col items-center justify-center gap-gutter-xs min-h-[48px] text-on-surface-variant hover:text-primary">
+          <span class="relative px-3 py-0.5 rounded-full flex items-center justify-center">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">notifications</span>
+            <span class="absolute -top-0.5 right-1.5 min-w-4 h-4 px-1 rounded-full bg-error text-on-error font-label text-label-sm flex items-center justify-center tabular-nums">3</span>
+          </span>
+          <span class="font-label text-label-sm whitespace-nowrap" data-design-text-token="label-sm">Notifications</span>
+        </a>
+      </li>
+      <li>
+        <a href="../user-profile/UserProfile.html" aria-current="page" class="flex flex-col items-center justify-center gap-gutter-xs min-h-[48px] text-primary">
+          <span class="px-3 py-0.5 rounded-full bg-accent flex items-center justify-center">
+            <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">person</span>
+          </span>
+          <span class="font-label text-label-sm font-semibold whitespace-nowrap" data-design-text-token="label-sm">Profile</span>
+        </a>
+      </li>
+    </ul>
+  </nav>
+
+  <!-- Edit Profile Picture Modal -->
+  <div id="avatar-modal" hidden role="dialog" aria-modal="true" aria-labelledby="avatar-modal-title" class="fixed inset-0 z-50 bg-primary/40 flex items-center justify-center p-page-margin">
+    <div class="w-full max-w-[340px] bg-surface-container rounded-lg border border-outline-variant p-gutter-lg shadow-lg flex flex-col items-center gap-gutter-md">
+      <h2 id="avatar-modal-title" class="font-headline text-headline-md text-primary" data-design-text-token="headline-md">Edit Profile Picture</h2>
+
+      <div class="w-24 h-24 rounded-full bg-primary flex items-center justify-center overflow-hidden border border-outline-variant shadow-sm">
+        <span id="preview-letter" class="font-headline text-[36px] text-on-primary font-bold">Z</span>
+        <img id="preview-img" src alt="Profile preview" hidden class="w-full h-full object-cover">
+      </div>
+
+      <div class="w-full flex flex-col gap-gutter-xs">
+        <label class="w-full min-h-11 px-gutter-md rounded-md bg-accent text-primary font-label text-label-md flex items-center justify-center gap-gutter-xs cursor-pointer hover:bg-outline-variant transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">photo_library</span>
+          <span>Choose Photo</span>
+          <input id="avatar-file-input" type="file" accept="image/*" class="sr-only">
+        </label>
+        <button id="reset-avatar-btn" type="button" hidden class="w-full min-h-9 font-label text-label-sm text-error hover:underline">
+          Remove Photo (Use Default Z)
+        </button>
+      </div>
+
+      <div class="w-full grid grid-cols-2 gap-gutter-sm pt-gutter-xs">
+        <button id="cancel-avatar-btn" type="button" class="min-h-11 rounded-md border border-outline bg-surface-container text-primary font-label text-label-md hover:bg-surface-container-low transition-colors duration-state-change">
+          Cancel
+        </button>
+        <button id="save-avatar-btn" type="button" class="min-h-11 rounded-md bg-primary text-on-primary font-label text-label-md hover:bg-secondary transition-colors duration-state-change">
+          Save
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sign Out Confirmation Dialog -->
+  <div id="sign-out-modal" hidden role="dialog" aria-modal="true" aria-labelledby="sign-out-title" class="fixed inset-0 z-50 bg-primary/40 flex items-center justify-center p-page-margin">
+    <div class="w-full max-w-[340px] bg-surface-container rounded-lg border border-outline-variant p-gutter-lg shadow-lg flex flex-col gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm">
+        <div class="w-10 h-10 rounded-full bg-accent text-primary flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">logout</span>
+        </div>
+        <div>
+          <h2 id="sign-out-title" class="font-headline text-title-md text-primary" data-design-text-token="title-md">Sign Out</h2>
+          <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Are you sure you want to sign out?</p>
+        </div>
+      </div>
+
+      <div class="w-full grid grid-cols-2 gap-gutter-sm pt-gutter-xs">
+        <button id="cancel-sign-out-btn" type="button" class="min-h-11 rounded-md border border-outline bg-surface-container text-primary font-label text-label-md hover:bg-surface-container-low transition-colors duration-state-change">
+          Cancel
+        </button>
+        <a href="../login/LoginScreen.html" class="min-h-11 rounded-md bg-primary text-on-primary font-label text-label-md flex items-center justify-center hover:bg-secondary transition-colors duration-state-change">
+          Sign Out
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'alderbrook_avatar_data';
+      const avatarLetter = document.getElementById('avatar-letter');
+      const avatarImg = document.getElementById('avatar-img');
+      const modal = document.getElementById('avatar-modal');
+      const previewLetter = document.getElementById('preview-letter');
+      const previewImg = document.getElementById('preview-img');
+      const fileInput = document.getElementById('avatar-file-input');
+      const resetBtn = document.getElementById('reset-avatar-btn');
+      let pendingData = null;
+
+      function applyAvatar(src) {
+        if (src) {
+          avatarImg.src = src;
+          avatarImg.hidden = false;
+          avatarLetter.hidden = true;
+        } else {
+          avatarImg.src = '';
+          avatarImg.hidden = true;
+          avatarLetter.hidden = false;
+        }
+      }
+
+      function applyPreview(src) {
+        if (src) {
+          previewImg.src = src;
+          previewImg.hidden = false;
+          previewLetter.hidden = true;
+          resetBtn.hidden = false;
+        } else {
+          previewImg.src = '';
+          previewImg.hidden = true;
+          previewLetter.hidden = false;
+          resetBtn.hidden = true;
+        }
+      }
+
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) applyAvatar(saved);
+
+      document.getElementById('open-avatar-modal').addEventListener('click', function () {
+        pendingData = localStorage.getItem(STORAGE_KEY) || null;
+        applyPreview(pendingData);
+        fileInput.value = '';
+        modal.hidden = false;
+      });
+
+      fileInput.addEventListener('change', function (e) {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function (ev) {
+          pendingData = ev.target.result;
+          applyPreview(pendingData);
+        };
+        reader.readAsDataURL(file);
+      });
+
+      resetBtn.addEventListener('click', function () {
+        pendingData = null;
+        fileInput.value = '';
+        applyPreview(null);
+      });
+
+      document.getElementById('cancel-avatar-btn').addEventListener('click', function () {
+        modal.hidden = true;
+      });
+
+      document.getElementById('save-avatar-btn').addEventListener('click', function () {
+        if (pendingData) {
+          localStorage.setItem(STORAGE_KEY, pendingData);
+        } else {
+          localStorage.removeItem(STORAGE_KEY);
+        }
+        applyAvatar(pendingData);
+        modal.hidden = true;
+      });
+
+      const signOutModal = document.getElementById('sign-out-modal');
+      document.getElementById('sign-out-btn').addEventListener('click', function () {
+        signOutModal.hidden = false;
+      });
+      document.getElementById('cancel-sign-out-btn').addEventListener('click', function () {
+        signOutModal.hidden = true;
+      });
+    })();
+  </script>
+
+
+</body><script src="../../app.js"></script></html>
